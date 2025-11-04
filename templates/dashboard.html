@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panel - AutoCierreBot</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script>
+function confirmarEliminar(id){
+  if(confirm("¿Eliminar esta guía?")){
+      window.location.href = "/eliminar/" + id;
+  }
+}
+</script>
+</head>
+<body>
+<div class="topbar">
+  <h2>AutoCierreBot Online</h2>
+  <div>
+    <span>Usuario: {{usuario}}</span>
+    <a href="/logout">Cerrar sesión</a>
+  </div>
+</div>
+
+<div class="content">
+  <form method="POST" action="/agregar">
+    <h3>Cargar nuevas guías</h3>
+    <textarea name="guias" rows="5" placeholder="GUIA DIRECCION"></textarea><br>
+    <button type="submit">📥 Cargar</button>
+  </form>
+
+  <h3>Planillas de guías</h3>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="msg">{{ messages[0] }}</div>
+    {% endif %}
+  {% endwith %}
+  
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Guía</th>
+      <th>Dirección</th>
+      <th>Fecha ingreso</th>
+      <th>Estado</th>
+      <th>Obs</th>
+      <th>Acción</th>
+    </tr>
+    {% for g in guias %}
+    <tr {% if "🚨" in g['obs'] %} class="alerta" {% endif %}>
+      <td>{{g['id']}}</td>
+      <td>{{g['guia']}}</td>
+      <td>{{g['direccion']}}</td>
+      <td>{{g['fecha_ingreso']}}</td>
+      <td>{{g['estado']}}</td>
+      <td>{{g['obs']}}</td>
+      <td><button onclick="confirmarEliminar({{g['id']}})">Eliminar</button></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+</body>
+</html>
